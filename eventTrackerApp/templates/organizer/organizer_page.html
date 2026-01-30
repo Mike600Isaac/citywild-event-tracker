@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizer Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .organizer-header {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .organizer-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .organizer-info h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .organizer-info p {
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .organizer-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 15px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        
+        .stat-label {
+            color: #999;
+            font-size: 12px;
+        }
+        
+        .organizer-about {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .organizer-about h2 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .organizer-about p {
+            color: #666;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="organizer-header">
+            <img src="organizer_image_url" alt="Organizer" class="organizer-avatar">
+            <div class="organizer-info">
+                <h1>Organizer Name</h1>
+                <p><strong>Email:</strong> organizer@example.com</p>
+                <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+                <p><strong>Location:</strong> New York, USA</p>
+                <div class="organizer-stats">
+                    <div class="stat">
+                        <div class="stat-number">25</div>
+                        <div class="stat-label">Events Created</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">1,250</div>
+                        <div class="stat-label">Total Attendees</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">4.8</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="organizer-about">
+            <h2>About</h2>
+            <p>Professional event organizer with years of experience in creating memorable events. Specialized in corporate conferences, networking events, and community gatherings.</p>
+        </div>
+    </div>
+</body>
+</html>

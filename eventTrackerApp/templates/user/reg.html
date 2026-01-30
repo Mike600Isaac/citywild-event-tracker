@@ -1,0 +1,75 @@
+{% extends "user/layout.html" %}
+
+
+{% block content %}
+
+    <section id="login" class="login_bg">
+        <div class="container">
+            <div class="row d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+                <div class="col-lg-6 col-md-8 col-sm-10 p-4 rounded-3 shadow-lg">
+                    <h1 class="text-center">Create An Account</h1>
+                    <form action="{{ url_for('user_register') }}" method="post">
+
+                        {{ regform.csrf_token }}
+
+                        {{ regform.fname.label(class_='form-label') }}
+                        {{ regform.fname(class_='form-control', placeholder='First Name') }}
+                        {% for error in regform.fname.errors %}
+                            <span style="color: red;">{{ error }}</span>
+                        {% endfor %}
+
+                        {{ regform.lname.label(class_='form-label') }}
+                        {{ regform.lname(class_='form-control', placeholder='Last Name') }}
+                        {% for error in regform.lname.errors %}
+                            <span style="color: red;">{{ error }}</span>
+                        {% endfor %}
+
+                        {{ regform.email.label(class_='form-label') }}
+                        {{ regform.email(class_='form-control', placeholder='example123@gmail.com') }}
+                        {% for error in regform.email.errors %}
+                            <span style="color: red;">{{ error }}</span>
+                        {% endfor %}
+
+                        {{ regform.password.label(class_='form-label') }}
+                        {{ regform.password(class_='form-control', placeholder='Password') }}
+                        {% for error in regform.password.errors %}
+                            <span style="color: red;">{{ error }}</span>
+                        {% endfor %}
+
+                        {{ regform.confirm_password.label(class_='form-label') }}
+                        {{ regform.confirm_password(class_='form-control', placeholder='Confirm Password') }}
+                        {% for error in regform.confirm_password.errors %}
+                            <span style="color: red;">{{ error }}</span>
+                        {% endfor %}
+
+                        <div class="d-grid mt-4 mb-3">
+                            {{ regform.submit(class_='btn btn-success w-100') }}
+                        </div>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <div class="row text-center mt-4">
+                        <div class="col-12 col-md-4 mb-2 mb-md-0">
+                            <a href="{{ url_for('google_login') }}" class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center">
+                                <i class="fab fa-google me-2"></i> Sign up with Google
+                            </a>
+                        </div>
+                        <div class="col-12 col-md-4 mb-2 mb-md-0">
+                            <a href="{{ url_for('facebook_login') }}" class="btn btn-outline-primary w-100 d-flex align-items-center justify-content-center">
+                                <i class="fab fa-facebook me-2"></i> Sign up with Facebook
+                            </a>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <a href="{{ url_for('github_login') }}" class="btn btn-outline-dark w-100 d-flex align-items-center justify-content-center">
+                                <i class="fab fa-github me-2"></i> Sign up with GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+{% endblock content%}

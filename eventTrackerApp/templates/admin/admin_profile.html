@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Profile</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .profile-card {
+            border-radius: 12px;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #198754;
+        }
+        #my-element:hover { 
+            color: white !important;
+        }
+        #my-element:hover { 
+            color: white !important;
+        }
+        #my-element2 { 
+            color: red !important;
+        }
+        #my-element2:hover { 
+            color: white !important;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #198754;
+            margin-bottom: 10px;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .info-text {
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <div class="card shadow-sm profile-card">
+                <div class="card-body">
+
+                    <!-- Header -->
+                    <div class="row align-items-center mb-4">
+                        <div class="col-md-3 text-center">
+                            <img src="{{ url_for('static', filename='admin_images/' + (admin.profile_picture or 'ad_1.png')) }}"
+                                 alt="Admin Profile"
+                                 class="profile-img">
+                        </div>
+                        <div class="col-md-9">
+                            <h3 class="fw-bold mb-0">{{ admin.fname }} {{ admin.lname }}</h3>
+                            <p class="text-muted mb-1">System Administrator</p>
+                            <span class="badge bg-success">Active</span>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- Details -->
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+                            <div class="section-title">Personal Information</div>
+                            <p><span class="info-label">Email:</span> <span class="info-text">{{ admin.admin_email }}</span></p>
+                            <p><span class="info-label">Phone:</span> <span class="info-text">{{ admin.phone }}</span></p>
+                            <p><span class="info-label">Address:</span> <span class="info-text">{{ admin.address }}</span></p>
+                            <p><span class="info-label">Joined:</span> <span class="info-text">{{ admin.created_at.strftime('%d %B %Y') }}</span></p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="section-title">Admin Details</div>
+                            <p><span class="info-label">Role:</span> <span class="info-text">Administrator</span></p>
+                            <p><span class="info-label">Access Level:</span> <span class="info-text">Full Access</span></p>
+                            <p><span class="info-label">Last Login:</span> <span class="info-text">{{ admin.last_login.strftime("%d %B %Y, %I:%M %p") }}</span></p>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="section-title">About Admin</div>
+                            <p class="info-text">
+                                {{ admin.about }}
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <!-- Actions -->
+                    <div class="d-flex justify-content-end gap-2">
+                        <button class="btn btn-outline-success">
+                            
+                            <a class="text-decoration-none text-success" id="my-element"  href="{{ url_for('edit_admin_profile') }}"><i class="fa-solid fa-pen-to-square"></i> Edit Profile</a>
+                        </button>
+                        <button class="btn btn-outline-danger">
+                            <a id="my-element2" class="text-decoration-none" href="{{ url_for('admin_change_password') }}"><i class="fa-solid fa-lock"></i> Change Password</a>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

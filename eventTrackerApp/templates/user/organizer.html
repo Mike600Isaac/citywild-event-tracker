@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Organizers — CityWild</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
+
+  <style>
+    :root{
+      /* Brand: green + white as accentss */
+      --brand-1: #10b981; /* emerald-500 */
+      --brand-2: #047857; /* emerald-700 (darker) */
+      --muted: #6c757d;
+      --card-bg: #ffffff;
+      --page-bg: #f7f9fc;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+    }
+    body{ background:var(--page-bg); font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; }
+    .page-header{
+      background: linear-gradient(135deg,var(--brand-1),var(--brand-2));
+      color:#fff; padding:48px 20px; border-radius:0 0 32px 32px;
+      box-shadow:0 8px 30px rgba(33,37,41,0.08); margin-bottom:28px;
+    }
+    .page-header h1{ font-weight:700; font-size:1.9rem; margin:0; }
+    .card-organizer{ transition:box-shadow .2s ease; }
+    .card-organizer:hover{ box-shadow:0 10px 30px rgba(20,20,40,0.08); }
+
+    /* Status badges: green for active, amber for pending, red for suspended */
+    .status-badge{
+      border-radius:999px; padding:.35rem .6rem; font-weight:600; font-size:.85rem;
+      display:inline-block;
+    }
+    .status-badge.active{
+      background: rgba(16,185,129,0.12);
+      color: var(--success);
+    }
+    .status-badge.pending{
+      background: rgba(245,158,11,0.09);
+      color: var(--warning);
+    }
+    .status-badge.suspended{
+      background: rgba(239,68,68,0.08);
+      color: var(--danger);
+    }
+
+    .table-actions .btn{ margin-right:.25rem; }
+    .search-bar input{ max-width:420px; }
+    @media (max-width:767px){
+      .page-header{ padding:28px 16px; text-align:center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <div class="container">
+      <h1>Registered Organizers</h1>
+      <p class="mb-0" style="opacity:.95">Manage organizers in CityWild — view, suspend/activate or delete accounts.</p>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+    <!-- Controls -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-3">
+      <div class="search-bar d-flex align-items-center gap-2">
+        <form class="d-flex" method="get" action="{{ url_for('admin.organizers') }}">
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+            <input type="search" class="form-control" name="q" placeholder="Search name, email or city" value="{{ request.args.get('q','') }}">
+          </div>
+        </form>
+      </div>
+      <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary" href="{{ url_for('admin.organizers', status='all') }}">All</a>
+        <a class="btn btn-outline-success" href="{{ url_for('admin.organizers', status='active') }}">Active</a>
+        <a class="btn btn-outline-warning" href="{{ url_for('admin.organizers', status='pending') }}">Pending</a>
+      </div>
+    </div>
+
+    <!-- Organizers list: table for desktop, cards for small screens -->
+    <div class="table-responsive shadow-sm rounded">
+      <table class="table align-middle bg-white mb-0">
+        <thead class="table-light">
+          <tr>
+            <th class="ps-4">Organizer</th>
+            <th>Email</th>
+            <th>City</th>
+            <th>Registered</th>
+            <th>Status</th>
+            <th class="text-end pe-4">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {# Loop through organizers provided by Flask view: organizers is a list of objects/dicts #}
+          {% for org in organizers %}
+          <tr class="card-organizer">
+            <td class="ps-4">
+              <div class="d-flex align-items-center gap-3">
+                <div style="width:48px;height:48px;border-radius:8px;overflow:hidden;background:#f1f3f5;display:flex;align-items:center;justify-content:center;font-weight:700;color:#495057;">
+                  {% if org.avatar_url %}
+                    <img src="{{ org.avatar_url }}" alt="" style="width:100%;height:100%;object-fit:cover;">
+                  {% else %}
+                    {{ org.name[:1]|upper }}
+                  {% endif %}
+                </div>
+                <div>
+                  <div class="fw-semibold">{{ org.name }}</div>
+                  <div class="text-muted" style="font-size:.9rem;">ID: {{ org.id }}</div>
+                </div>
+              </div>
+            </td>
+
+            <td><div class="text-muted" style="font-size:.95rem;">{{ org.email }}</div></td>
+            <td><div class="text-muted">{{ org.city or '-' }}</div></td>
+            <td><div class="text-muted">{{ org.registered_at.strftime('%Y-%m-%d') if org.registered_at else '-' }}</div></td>
+
+            <td>
+              {% if org.is_active %}
+                <span class="status-badge active">Active</span>
+              {% elif org.is_pending %}
+                <span class="status-badge pending">Pending</span>
+              {% else %}
+                <span class="status-badge suspended">Suspended</span>
+              {% endif %}
+            </td>
+
+            <td class="text-end pe-4 table-actions">
+              <!-- View details -->
+              <a href="{{ url_for('admin.view_organizer', id=org.id) }}" class="btn btn-sm btn-outline-primary" title="View">
+                <i class="bi bi-eye"></i>
+              </a>
+
+              <!-- Toggle active/pending (opens modal to confirm) -->
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-{{ 'danger' if org.is_active else 'success' }}"
+                data-bs-toggle="modal"
+                data-bs-target="#toggleModal"
+                data-id="{{ org.id }}"
+                data-name="{{ org.name }}"
+                data-active="{{ '1' if org.is_active else '0' }}"
+                title="{{ 'Suspend' if org.is_active else 'Activate' }}">
+                <i class="bi {{ 'bi-person-x' if org.is_active else 'bi-person-check' }}"></i>
+              </button>
+
+              <!-- Delete (opens modal) -->
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-danger"
+                data-bs-toggle="modal"
+                data-bs-target="#deleteModal"
+                data-id="{{ org.id }}"
+                data-name="{{ org.name }}"
+                title="Delete">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="6" class="text-center text-muted py-4">No organizers found.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination block (if used) -->
+    <div class="mt-4 d-flex justify-content-between align-items-center">
+      <div class="text-muted small">Showing {{ organizers|length }} organizers</div>
+      <nav aria-label="Organizers pagination">
+        {{ pagination.links|safe if pagination is defined }}
+      </nav>
+    </div>
+  </main>
+
+  <!-- Toggle Active Modal -->
+  <div class="modal fade" id="toggleModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+      <div class="modal-content">
+        <form method="post" id="toggleForm">
+          <!-- include CSRF token if you use it: <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"> -->
+          <div class="modal-header">
+            <h5 class="modal-title" id="toggleTitle">Change status</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p id="toggleBody" class="mb-0"></p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm" id="toggleConfirm">Confirm</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Modal -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+      <div class="modal-content">
+        <form method="post" id="deleteForm">
+          <!-- optionally include <input type="hidden" name="_method" value="DELETE"> if your route expects DELETE -->
+          <!-- include CSRF token if you use it: <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"> -->
+          <div class="modal-header">
+            <h5 class="modal-title">Delete organizer</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p class="mb-0">Are you sure you want to permanently delete <strong id="delName"></strong>?</p>
+            <div class="text-muted small mt-2">This action cannot be undone.</div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Populate toggle modal with appropriate info & set form action
+    const toggleModal = document.getElementById('toggleModal');
+    toggleModal?.addEventListener('show.bs.modal', (e) => {
+      const btn = e.relatedTarget;
+      const id = btn.getAttribute('data-id');
+      const name = btn.getAttribute('data-name');
+      const isActive = btn.getAttribute('data-active') === '1';
+
+      document.getElementById('toggleTitle').textContent = isActive ? 'Suspend organizer' : 'Activate organizer';
+      document.getElementById('toggleBody').textContent = (isActive
+        ? `Are you sure you want to suspend "${name}"? They will lose access to organizer features.`
+        : `Activate "${name}" and allow them to manage events?`);
+      // set form action to your Flask endpoint; adjust endpoint name to your routes
+      document.getElementById('toggleForm').action = `{{ url_for('admin.toggle_organizer', id='') }}`.slice(0, -1) + id;
+    });
+
+    const deleteModal = document.getElementById('deleteModal');
+    deleteModal?.addEventListener('show.bs.modal', (e) => {
+      const btn = e.relatedTarget;
+      const id = btn.getAttribute('data-id');
+      const name = btn.getAttribute('data-name');
+      document.getElementById('delName').textContent = name;
+      // set form action to your delete endpoint; adjust endpoint name to your routes
+      document.getElementById('deleteForm').action = `{{ url_for('admin.delete_organizer', id='') }}`.slice(0, -1) + id;
+    });
+  </script>
+</body>
+</html>

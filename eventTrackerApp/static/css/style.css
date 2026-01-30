@@ -1,0 +1,100 @@
+:root {
+      --brand-color: #198754; /* Bootstrap success color */
+      --brand-light: #eafaf1;
+    }
+
+    .icon-col {
+        color: var(--brand-color);
+        font-size: 30px;
+        /* background-color: ; */
+    }
+
+ /* Event Cards */
+    .event-card {
+      transition: all .3s ease;
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .event-card:hover {
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+      transform: translateY(-8px);
+    }
+
+    .event-card img {
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .card-body h5 {
+      font-weight: 700;
+      color: #222;
+    }
+
+
+
+* {
+    padding: 0;
+    margin: 0;
+}
+
+
+body,.login_bg {
+    background-color: whitesmoke;
+}
+
+[alt="support icon"] {
+    height: 10%;
+    width: 15%;
+}
+
+[alt="logo"] {
+    width: 30px;
+}
+
+/* From contact navigations */
+
+ .contact-header {
+      background: linear-gradient(135deg, #0d6efd, #198754);
+      color: white;
+      padding: 4rem 0;
+      text-align: center;
+    }
+    .contact-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 2rem;
+    }
+    .icon-box {
+      font-size: 2rem;
+      color: #0d6efd;
+      margin-bottom: 10px;
+    }
+
+    
+/* About us pages */
+     .hero-section {
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1515169067865-5387ec356754') center/cover no-repeat;
+      color: white;
+      padding: 120px 0;
+      text-align: center;
+    }
+    .about-icon {
+      font-size: 50px;
+      color: #198754;
+    }
+
+
+    /* Browse events nav */
+.event-card img {
+      height: 220px;
+      object-fit: cover;
+    }
+    .filter-section {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 20px;
+    }

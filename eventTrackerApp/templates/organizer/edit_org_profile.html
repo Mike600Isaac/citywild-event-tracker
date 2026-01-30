@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Organizer Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-header bg-success text-white text-center rounded-top-4">
+                    <h4 class="mb-0">Edit Organization Profile</h4>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form method="POST" enctype="multipart/form-data">
+                        {{ form.hidden_tag() }}
+
+                        <!-- Organization Name -->
+                        <div class="mb-3">
+                            {{ form.organization_name.label(class="form-label fw-semibold") }}
+                            {{ form.organization_name(class="form-control", placeholder="Enter organization name") }}
+                            {% for error in form.organization_name.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div class="mb-3">
+                            {{ form.contact_phone.label(class="form-label fw-semibold") }}
+                            {{ form.contact_phone(class="form-control", placeholder="e.g. +2348012345678") }}
+                            {% for error in form.contact_phone.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            {{ form.contact_email.label(class="form-label fw-semibold") }}
+                            {{ form.contact_email(class="form-control", placeholder="example@email.com") }}
+                            {% for error in form.contact_email.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-3">
+                            {{ form.bio.label(class="form-label fw-semibold") }}
+                            {{ form.bio(class="form-control", rows="4", placeholder="Brief description about your organization") }}
+                            {% for error in form.bio.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Website -->
+                        <div class="mb-3">
+                            {{ form.website.label(class="form-label fw-semibold") }}
+                            {{ form.website(class="form-control", placeholder="https://your-website.com") }}
+                            {% for error in form.website.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Organization Logo -->
+                        <div class="mb-4">
+                            {{ form.organization_logo.label(class="form-label fw-semibold") }}
+                            {{ form.organization_logo(class="form-control") }}
+                            <small class="text-muted">Allowed formats: JPG, JPEG, PNG</small>
+                            {% for error in form.organization_logo.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="d-grid">
+                            {{ form.submit(class="btn btn-success btn-lg rounded-pill") }}
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

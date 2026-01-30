@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Organizer Profile</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+        .edit:hover {
+            color: white !important;
+        }
+
+        .profile-card {
+            background: #ffffff;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative; /* IMPORTANT */
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, #198754, #157347);
+            padding: 40px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .profile-header img {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #fff;
+            margin-bottom: 15px;
+        }
+
+        .profile-body {
+            padding: 30px;
+        }
+
+        .info-icon {
+            width: 35px;
+            height: 35px;
+            background: #198754;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .stats-card {
+            border-radius: 12px;
+            background: #fff;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .stats-card h3 {
+            margin: 0;
+            font-weight: bold;
+        }
+
+        /* 🔥 Bottom-right buttons */
+        .profile-actions {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+        }
+
+        .profile-actions .btn {
+            border-radius: 30px;
+            padding: 8px 20px;
+            margin-left: 8px;
+        }
+
+        .social-icons a {
+            color: #198754;
+            font-size: 18px;
+            margin-right: 15px;
+            text-decoration: none;
+        }
+
+        .social-icons a:hover {
+            color: #145c32;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container my-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8 ">
+
+            <div class="profile-card shadow">
+
+                <!-- Header -->
+                <div class="profile-header">
+                    <img src="{{ url_for('static', filename='org_images/' + organizer.organization_logo) }}" alt="Organizer Photo">
+                    <h3 class="fw-bold mb-0">{{ organizer.organization_name }}</h3>
+                    <p class="mb-1">Event Organizer</p>
+                    <small>Managing conferences, tech events & meetups</small>
+                </div>
+
+                <!-- Body -->
+                <div class="profile-body">
+
+                    <!-- Info -->
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-3">
+                            <p>
+                                <span class="info-icon"><i class="fas fa-envelope"></i></span>
+                                {{ organizer.contact_email }}
+                            </p>
+                            <p>
+                                <span class="info-icon"><i class="fas fa-phone"></i></span>
+                                {{ organizer.contact_phone }}
+                            </p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <p>
+                                <span class="info-icon"><i class="fas fa-location-dot"></i></span>
+                                Lagos, Nigeria
+                            </p>
+                            <p>
+                                <span class="info-icon"><i class="fas fa-calendar"></i></span>
+                                Organizer since {{ organizer.join_date.strftime('%B %Y') }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- About -->
+                    <div class="mb-4">
+                        <h5 class="fw-bold">About Organizer</h5>
+                        <p class="text-muted">
+                            {{ organizer.bio or "No bio available." }}
+                        </p>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="row mb-5">
+                        <div class="col-md-4 mb-3">
+                            <div class="stats-card">
+                                <h3>{{ event|length }}</h3>
+                                <p class="text-muted mb-0">Events Hosted</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="stats-card">
+                                <h3>1,200+</h3>
+                                <p class="text-muted mb-0">Attendees</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="stats-card">
+                                <h3>4.8</h3>
+                                <p class="text-muted mb-0">Rating</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- 🔹 Bottom-right action buttons -->
+                <div class="profile-actions">
+                    <button class="btn btn-outline-success">
+                        <a class="edit text-decoration-none text-success" href="{{ url_for('org_edit_profile') }}"><i class="fas fa-user-edit"></i> Edit Profile</a>
+                    </button>
+                    <button class="btn btn-outline-danger">
+                        <a class="edit text-decoration-none text-danger" href="{{ url_for('org_change_password') }}">
+                        <i class="fas fa-key"></i> Change Password </a>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

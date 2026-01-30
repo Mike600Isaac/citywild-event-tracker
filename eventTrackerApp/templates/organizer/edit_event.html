@@ -1,0 +1,92 @@
+{%extends "organizer/org_dashboard.html"%}
+
+{%block content %}
+<div class="container my-5 p-4 bg-white shadow rounded">
+  <h2 class="mb-4 text-success">Edit Your Event</h2>
+  <section class="container mt-5">
+    <h2>Edit Event</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {{ form.csrf_token }}
+
+        <!-- Title -->
+        <div class="mb-3">
+            {{ form.title.label(class_="form-label") }}
+            {{ form.title(class_="form-control", value=event.title) }}
+            {% for error in form.title.errors %}
+                <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <!-- Date -->
+        <div class="mb-3">
+            {{ form.date.label(class_="form-label") }}
+            {{ form.date(class_="form-control", value=event.date) }}
+            {% for error in form.date.errors %}
+                <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <!-- Category -->
+        <div class="mb-3">
+            {{ form.category.label(class_="form-label") }}
+            <select class="form-select" name="{{ form.category.name }}">
+                {% for c in categories %}
+                    <option value="{{ c.category_id }}" {% if c.category_id == event.category_id %}selected{% endif %}>
+                        {{ c.category_name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Location / State -->
+        <div class="mb-3">
+            {{ form.location.label(class_="form-label") }}
+            <select class="form-select" name="{{ form.location.name }}">
+                {% for s in states %}
+                    <option value="{{ s.state_id }}" {% if s.state_id == event.state_id %}selected{% endif %}>
+                        {{ s.state_name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Venue -->
+        <div class="mb-3">
+            {{ form.venue.label(class_="form-label") }}
+            {{ form.venue(class_="form-control", value=event.venue) }}
+        </div>
+
+        <!-- Price -->
+        <div class="mb-3">
+            {{ form.price.label(class_="form-label") }}
+            {{ form.price(class_="form-control", value=event.price) }}
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+            {{ form.description.label(class_="form-label") }}
+            {{ form.description(class_="form-control", rows="5") }}
+            {% if event.description %}{{ form.description.data or event.description }}{% endif %}
+        </div>
+
+        <!-- Current Image -->
+        {% if event.image_url %}
+        <div class="mb-3">
+            <label class="form-label">Current Image:</label>
+            <img src="{{ url_for('static', filename='uploads/' + event.image_url) }}" alt="Event Image" class="img-thumbnail" style="max-width:200px;">
+        </div>
+        {% endif %}
+
+        <!-- Upload New Image -->
+        <div class="mb-3">
+            {{ form.image.label(class_="form-label") }}
+            {{ form.image(class_="form-control") }}
+        </div>
+
+        <button type="submit" class="btn btn-success">Update Event</button>
+        <a href="{{ url_for('organizer_events') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</section>
+
+</div>
+{%endblock%}

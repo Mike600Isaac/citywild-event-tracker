@@ -1,0 +1,84 @@
+{% extends "user/layout.html" %}
+
+
+
+{% block content%}
+  <!-- Header -->
+  <section class="contact-header">
+    <h1>Contact Us</h1>
+    <p class="lead">We’d love to hear from you. Reach out with any questions, feedback, or partnership ideas.</p>
+  </section>
+
+  <!-- Contact Form & Info -->
+  <div class="container my-5">
+    <div class="row g-4">
+      <!-- Contact Info -->
+      <div class="col-md-4">
+        <div class="contact-card text-center">
+          <div class="icon-box"><i class="bi bi-geo-alt-fill"></i></div>
+          <h5>Our Office</h5>
+          <p>22B Adeola Street, Victoria Island, Lagos</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="contact-card text-center">
+          <div class="icon-box"><i class="bi bi-envelope-fill"></i></div>
+          <h5>Email Us</h5>
+          <p>support@citywild.com</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="contact-card text-center">
+          <div class="icon-box"><i class="bi bi-telephone-fill"></i></div>
+          <h5>Call Us</h5>
+          <p>+234 802 123 4567</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="row justify-content-center mt-5">
+      <div class="col-lg-8">
+        <div class="contact-card">
+          <h4 class="mb-3 text-center">Send Us a Message</h4>
+          <form method="post" enctype="multipart/form-data" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="row">
+
+              {% with messages = get_flashed_messages(with_categories=true) %}
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                  {{ message }}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+              {% endfor %}
+            {% endwith %}
+
+     
+              <div class="col-md-6 mb-3">
+                {{ form.name.label(class="form-label") }}
+                {{ form.name(class="form-control", placeholder="Enter your name", required=True) }}
+              </div>
+              <div class="col-md-6 mb-3">
+                {{ form.email.label(class="form-label")}}
+                {{ form.email(class="form-control", placeholder="Enter your email", required=True) }}
+              </div>
+            </div>
+            <div class="mb-3">
+              {{ form.subject.label(class="form-label")}}
+              {{form.subject(class="form-control", placeholder="subject of your message",  required=True) }}
+            </div>
+            <div class="mb-3">
+              {{ form.message.label(class="form-label")}}
+              {{ form.message(class="form-control", rows="5", placeholder="Write your message here...", required=True) }}
+            </div>
+            <div class="text-center">
+              {{ form.submit(class="btn btn-success px-4") }}
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock content%}
+  <!-- Footer -->

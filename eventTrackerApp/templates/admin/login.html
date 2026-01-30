@@ -1,0 +1,51 @@
+{% extends "user/layout.html" %}
+
+{% block content %}
+
+
+  <section id="login" class="login_bg">
+        <div class="container">
+            <div class="row d-flex justify-content-center align-items-center" style="height: 100vh;">
+                <div class="col-sm-5 p-4 rounded-3 shadow-lg">
+                    <h1>Welcome Back</h1>
+                    <form action="" method="post" novalidate>
+
+                        {{ logform.csrf_token }}
+
+                        {{ logform.email.label(class_='form-label')}}
+                        {{ logform.email(class_='form-control', placeholder='example123@gmail.com')}}
+                        {% for error in logform.email.errors %}
+                            <span style="color: red;"> {{ error }}</span>
+                        {% endfor %}
+
+                        {{ logform.password.label(class_='form-label')}}
+                        {{ logform.password(class_='form-control', placeholder='Password')}}
+                        {% for error in logform.password.errors %}
+                            <span style="color: red;"> {{ error }}</span>
+                        {% endfor %}
+                        <a href="#" class="text-dark text-decoration-none">Forgot Password?</a>
+                        
+                        <div class="d-grid mt-4 mb-3">
+                            {{logform.submit(class_='btn btn-success w-100')}}
+                        </div>
+                    </form>
+
+                    <div class="row text-center">
+                        <p>or continue with</p>
+                        <div class="col-sm-4"><button class="btn btn-dark btn-sm col-12"><i class="fa-brands fa-google"></i>Google</button></div>
+                        <div class="col-sm-4"><button class="btn btn-secondary btn-sm col-12"><i class="fa-brands fa-github"></i>Github</button></div>
+                        <div class="col-sm-4"><button class="btn btn-primary btn-sm col-12"><i class="fa-brands fa-facebook"></i>Facebook</button></div>
+                        <div class="col-sm-12 mt-2">
+                            <p class="fs-6">Don't have an account <a href="#" class="text-success fw-bold">Register for free</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+    
+        </div>
+    </section>
+
+{% endblock content%}
+
+
