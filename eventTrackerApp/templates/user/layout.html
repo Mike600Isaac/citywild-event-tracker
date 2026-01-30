@@ -29,6 +29,7 @@
 </head>
 <body>
     <!-- =============Header Section Starts================ -->
+    
     <header class="p-2 text-bg-success"> 
         <div class="container"> 
             <nav class="navbar navbar-expand-lg ">
@@ -46,20 +47,47 @@
                         <li><a href="{{ url_for('about_us')}}" class="nav-link px-2 text-white">About</a></li> 
                         <li><a href="{{ url_for('contact_us' )}}" class="nav-link px-2 text-white">Contact</a></li> 
                         <li><a href="{{ url_for('browse_event') }}" class="nav-link px-2 text-white">Events</a></li> 
-                <li><a href="{{ url_for('org_page') }}" class="nav-link px-2 text-white">organizers</a></li>         
+                {#<li><a href="{{ url_for('org_page') }}" class="nav-link px-2 text-white">organizers</a></li> #}    
                     </ul>
                 
                     <div class="d-flex"> 
-                        <div>
+                        <!-- <div>
                             <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+                        </div> -->
+                        <div class="position-relative">
+                            <input
+                                class="form-control"
+                                type="search"
+                                id="eventSearch"
+                                placeholder="Search events..."
+                                autocomplete="off"
+                            >
+
+                            <div
+                                id="searchResults"
+                                class="list-group position-absolute w-100"
+                                style="z-index:1000; display:none;">
+                            </div>
                         </div>
+
+
+                        {% if not user and not organizer %}
                         <div>
                             <button type="button" class="btn btn-outline-light ms-2 me-2"><a class="nav-link" href="{{url_for('login_as')}}">Login</a></button> 
-                            <button type="button" class="btn btn-warning"> <a class="nav-link" href="{{url_for('signup_as')}}">Sign Up</a> </button> 
-                            
-                                
+                            <button type="button" class="btn btn-warning"> <a class="nav-link" href="{{url_for('signup_as')}}">Sign Up</a> </button>        
                         </div>
-                    </div> 
+                        {% elif user %}
+                        <div>
+                            <button type="button" class="btn btn-outline-light ms-2 me-2"><a class="nav-link fw-bold" href="{{url_for('user_dashboard')}}"><i class="fa-solid fa-user-tie"></i>Hi, {{user.first_name}}</a></button> 
+                            <button type="button" class="btn btn-danger"> <a class="nav-link fw-bold" href="{{url_for('logout_page')}}"><i class="fas fa-power-off"></i>Logout</a> </button>
+                        </div> 
+                    </div>
+                    {% elif organizers %}
+                        <div>
+                            <button type="button" class="btn btn-outline-light ms-2 me-2"><a class="nav-link fw-bold" href="{{url_for('org_dashboard')}}"><i class="fa-solid fa-user-tie"></i>Hi, {{organizer.organization_name}}</a></button> 
+                            <button type="button" class="btn btn-danger"> <a class="nav-link fw-bold" href="{{url_for('org_logout')}}"><i class="fas fa-power-off"></i>Logout</a> </button>
+                        </div>
+                        {% endif %}
                 </nav>
             </div>
     </header>
@@ -114,54 +142,178 @@
 <script src="{{ url_for('static',filename='jquery.js')}}"></script>
 
 <script>
-document.getElementById('searchBtn').addEventListener('click', function () {
-    const data = {
-        search: document.getElementById('searchText').value,
-        category: document.getElementById('category').value,
-        location: document.getElementById('location').value,
-        price: document.getElementById('price').value
-    };
 
-    fetch('/search-events', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(data)
+  document.querySelectorAll('.login-btn').forEach(btn => {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault(); // stop instant navigation
+
+      const link = this.href;
+
+      this.classList.add('opacity-75');
+
+      setTimeout(() => {
+        window.location.href = link;
+      }, 180);
+    });
+  });
+
+
+  document.addEventListener('DOMContentLoaded', function () {
+
+  const searchInput = document.getElementById('eventSearch');
+  const resultsBox = document.getElementById('searchResults');
+
+  if (!searchInput || !resultsBox) {
+    console.error("Search elements not found");
+    return;
+  }
+
+  let controller = null;
+
+  searchInput.addEventListener('input', function () {
+
+    const query = this.value.trim();
+
+    if (query.length < 2) {
+      resultsBox.style.display = 'none';
+      resultsBox.innerHTML = '';
+      return;
+    }
+
+    if (controller) controller.abort();
+    controller = new AbortController();
+
+    fetch(`/search/events?q=${encodeURIComponent(query)}`, {
+      signal: controller.signal
     })
     .then(res => res.json())
-    .then(events => {
-        const container = document.getElementById('eventResults');
-        container.innerHTML = '';
+    .then(data => {
 
-        if (events.length === 0) {
-            container.innerHTML = `<p class="text-muted">No events found.</p>`;
-            return;
+      resultsBox.innerHTML = '';
+
+      if (data.length === 0) {
+        resultsBox.innerHTML = `
+          <div class="list-group-item text-muted">
+            No events found
+          </div>`;
+        resultsBox.style.display = 'block';
+        return;
+      }
+
+      data.forEach(event => {
+
+        let dateText = event.start_date;
+        if (event.end_date && event.end_date !== event.start_date) {
+          dateText += ` - ${event.end_date}`;
         }
 
-        events.forEach(event => {
-            container.innerHTML += `
-              <div class="col-md-4">
-                <div class="card shadow-sm">
-                  <img src="/static/uploads/${event.image}" class="card-img-top">
-                  <div class="card-body">
-                    <h5 class="text-success">${event.title}</h5>
-                    <p>${event.description}</p>
-                    <p>
-                      <i class="fa-solid fa-calendar-days"></i>
-                      ${event.start_date} - ${event.end_date}
-                    </p>
-                    <p>
-                      <i class="fa-regular fa-clock"></i>
-                      ${event.time}
-                    </p>
-                    <h6>${event.venue}, ${event.state} State</h6>
-                  </div>
-                </div>
-              </div>
-            `;
-        });
+        resultsBox.innerHTML += `
+          <a href="/event/${event.id}"
+             class="list-group-item list-group-item-action">
+            <strong>${event.name}</strong><br>
+            <small class="text-muted">${dateText}</small>
+          </a>`;
+      });
+
+      resultsBox.style.display = 'block';
+    })
+    .catch(err => {
+      if (err.name !== 'AbortError') {
+        console.error("Fetch error:", err);
+      }
     });
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!searchInput.contains(e.target) && !resultsBox.contains(e.target)) {
+      resultsBox.style.display = 'none';
+    }
+  });
+
+});
+
+
+
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+  const searchInput = document.getElementById('searchText2');
+  const searchBtn   = document.getElementById('searchBtn2');
+  const resultsBox = document.getElementById('searchResults2');
+
+  if (!searchInput || !searchBtn || !resultsBox) {
+    console.error('Search elements not found');
+    return;
+  }
+
+  // CLICK SEARCH ONLY
+  searchBtn.addEventListener('click', function () {
+
+    const query = searchInput.value.trim();
+
+    if (query.length < 2) {
+      resultsBox.innerHTML = `
+        <div class="list-group-item text-muted">
+          Type at least 2 characters
+        </div>`;
+      resultsBox.style.display = 'block';
+      return;
+    }
+
+    fetch(`/search/events?q=${encodeURIComponent(query)}`)
+      .then(res => res.json())
+      .then(data => {
+
+        resultsBox.innerHTML = '';
+
+        if (data.length === 0) {
+          resultsBox.innerHTML = `
+            <div class="list-group-item text-muted">
+              No events found
+            </div>`;
+          resultsBox.style.display = 'block';
+          return;
+        }
+
+        data.forEach(event => {
+
+          let dateText = event.start_date || '';
+          if (event.end_date && event.end_date !== event.start_date) {
+            dateText += ` - ${event.end_date}`;
+          }
+
+          resultsBox.innerHTML += `
+            <a href="/event/${event.id}"
+               class="list-group-item list-group-item-action">
+              <strong>${event.name}</strong><br>
+              <small class="text-muted">${dateText}</small>
+            </a>`;
+        });
+
+        resultsBox.style.display = 'block';
+      })
+      .catch(err => console.error('Search error:', err));
+  });
+
+  // ENTER KEY SUPPORT (optional but good UX)
+  searchInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      searchBtn.click();
+    }
+  });
+
+  // CLICK OUTSIDE TO CLOSE
+  document.addEventListener('click', function (e) {
+    if (
+      !searchInput.contains(e.target) &&
+      !searchBtn.contains(e.target) &&
+      !resultsBox.contains(e.target)
+    ) {
+      resultsBox.style.display = 'none';
+    }
+  });
+
 });
 </script>
 

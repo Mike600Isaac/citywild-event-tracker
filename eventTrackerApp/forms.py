@@ -13,6 +13,9 @@ class RegistrationForm(FlaskForm):
     confirm_password = PasswordField('Confirm Password',validators=[DataRequired(), EqualTo('password', message='Passwords must match')])
     submit = SubmitField('Register')
 
+class DeleteEventForm(FlaskForm):
+    submit = SubmitField('Delete Event')
+
 class OrgRegistrationForm(FlaskForm):
     organization_name = StringField("Organization Name", validators=[DataRequired(), Length(min=2, max=100)])
     contact_phone = StringField("Phone Number", validators=[DataRequired(), Length(min=10, max=15)])
@@ -68,7 +71,7 @@ class CreateEventForm(FlaskForm):
     category = SelectField('Category', coerce=int, validators=[DataRequired()])
     price = DecimalField('Price', validators=[Optional()])
     description = TextAreaField('Description', validators=[DataRequired()])
-    image = FileField('Event Image', validators=[DataRequired(), FileAllowed(['jpg', 'jpeg', 'png'], 'Images only!')])
+    image = FileField('Event Image', validators=[FileAllowed(['jpg', 'jpeg', 'png'], 'Images only!')])
     submit = SubmitField('Create Event')  
 
 

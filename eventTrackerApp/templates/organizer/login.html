@@ -23,7 +23,7 @@
                         {% for error in logform.password.errors %}
                             <span style="color: red;"> {{ error }}</span>
                         {% endfor %}
-                        <a href="#" class="text-dark text-decoration-none">Forgot Password?</a>
+                        <a href="{{ url_for('org_change_password') }}" class="text-dark text-decoration-none">Forgot Password?</a>
                         
                         <div class="d-grid mt-4 mb-3">
                             {{logform.submit(class_='btn btn-success w-100')}}

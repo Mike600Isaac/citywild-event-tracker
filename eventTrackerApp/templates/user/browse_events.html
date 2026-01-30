@@ -11,49 +11,39 @@
 
   <!-- Filters -->
 <!-- ===============Category Search Section Starts=========== -->
-    <section id="catelog" class="container shadow-lg p-4">
+    <section id="catelog" class="container shadow-lg p-4 my-5">
   <div class="row">
-    <div class="input-group mb-3">
-      <input type="text" id="searchText" class="form-control"
-             placeholder="Searching for events in Lagos.....">
-      <button id="searchBtn" class="input-group-text btn btn-lg btn-success">
-        Search
-      </button>
-    </div>
+    <div class="position-relative mb-3">
+
+        <div class="input-group">
+          <input
+            type="text"
+            id="searchText2"
+            class="form-control"
+            placeholder="Search for events..."
+            autocomplete="off"
+          >
+
+          <button
+            id="searchBtn2"
+            class="input-group-text btn btn-lg btn-success"
+            type="button">
+            Search
+          </button>
+        </div>
+
+        <!-- RESULTS -->
+        <div
+          id="searchResults2"
+          class="list-group position-absolute w-100"
+          style="z-index:1000; display:none;">
+        </div>
+
+      </div>
+
   </div>
 
-  <div class="row g-3">
-    <div class="col-md-3">
-      <select id="category" class="form-select">
-        <option value="">Select Event Category</option>
-        {% for cat in categories %}
-          <option value="{{ cat.id }}">{{ cat.name }}</option>
-        {% endfor %}
-      </select>
-    </div>
 
-    <div class="col-md-3">
-      <select id="location" class="form-select">
-        <option value="">Select Event Location</option>
-        {% for state in states %}
-          <option value="{{ state.state_id }}">{{ state.state_name }}</option>
-        {% endfor %}
-      </select>
-    </div>
-
-    <div class="col-md-3">
-      <select id="price" class="form-select">
-        <option value="">Select Event Price</option>
-        <option value="free">Free</option>
-        <option value="paid">Paid</option>
-      </select>
-    </div>
-
-    <div class="col-md-3">
-      <select id="organizer" class="form-select">
-        <option value="">Select By Organizer</option>
-      </select>
-    </div>
   </div>
 </section>
 
@@ -64,8 +54,7 @@
 
     <!-- ================Category Search Section Ends============ -->
 
-  <!-- Event Listings -->
-       <!-- =============Ongoing Categories Section Starts========== -->
+    <!-- =============Ongoing Categories Section Starts========== -->
 
     <section id="upcoming-categories">
         <div class="container">
@@ -89,7 +78,8 @@
                     </p>
                     <p class="pt-0"><i class="fa-regular fa-clock text-success fw-bolder"></i> {{ event.time.strftime("%I:%M %p")}}</p>
                     <h6>{{ event.venue }}, {{ event.state.state_name }} State</h6>
-                    <a href="event-details.html" class="btn btn-outline-success btn-sm rounded-pill">Register Event</a> 
+                    <a href="event-details.html" class="btn btn-success btn-sm rounded-pill">Register Event</a> 
+                    <a href="{{ url_for('event_details', event_id=event.event_id) }}" class="btn btn-outline-success btn-sm rounded-pill">View Details</a>
                   </div>
                 </div>
               </div>
@@ -133,9 +123,10 @@
                     </p>
                     <p class="pt-0"><i class="fa-regular fa-clock text-success fw-bolder"></i> {{ event.time.strftime("%I:%M %p")}}</p>
                     <h6>{{ event.venue }}, {{ event.state.state_name }} State</h6>
-                    <a href="event-details.html" class="btn btn-outline-success btn-sm rounded-pill">Register Event</a> 
+                    <a href="{{ url_for('register_event', event_id=event.event_id) }}" class="btn btn-success btn-sm rounded-pill">Register Event</a> 
+                    <a href="{{ url_for('event_details', event_id=event.event_id) }}" class="btn btn-outline-success btn-sm rounded-pill">View Details</a>
                   </div>
-                </div>
+                </div>  
               </div>
 
               {% endfor %}
@@ -160,7 +151,7 @@
             <h1 class="mt-5 mb-4 fw-bold">Concluded Events</h1>
             {% if concluded_events %}
 
-            <div class="row g-4 mb-5">
+            <div class="row g-4">
               {% for event in concluded_events %}
                 <div class="col-md-4">
                 <div class="card event-card shadow-sm">
@@ -176,7 +167,7 @@
                     </p>
                     <p class="pt-0"><i class="fa-regular fa-clock text-success fw-bolder"></i> {{ event.time.strftime("%I:%M %p")}}</p>
                     <h6>{{ event.venue }}, {{ event.state.state_name }} State</h6>
-                    <a href="event-details.html" class="btn disabled btn-outline-danger btn-sm rounded-pill">Ended Event</a> 
+                    <a href="event-details.html" class="btn disabled btn-danger btn-sm rounded-pill">Ended Event</a> 
                   </div>
                 </div>
               </div>
@@ -191,6 +182,41 @@
       </div>
 
 
+        </div>
+    </section>
+    <!-- ===============Concluded Categories Section Ends=========== -->
+
+
+    <section id="why">
+        <div class="container my-5">
+            <h1>Why Citywild?</h1>
+            <div class="row pt-3">
+                <div class="col-md-4">
+                    <div>
+                        <div class="d-flex">
+                            <!-- <img src="icons/icon-9.png"  alt="support icon"> -->
+                             <i class="fa-solid fa-layer-group icon-col"></i>
+                            <h4 class="ps-4">No More Scatter Info</h4>
+                        </div>
+                        <p>All in one platform</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex">
+                        <!-- <img src="icons/icon-4.png"  alt="support icon"> -->
+                         <i class="fas fa-calendar-check icon-col"></i>
+                        <h4 class="ps-4">Easy Booking &#38; Payment</h4>
+                    </div>
+                    <p>Secure registration system</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex">
+                        <i class="fas fa-globe icon-col"></i>
+                        <h4 class="ps-4">For Lagos &#38; Beyond</h4>
+                    </div>
+                    <p>whether you will live in the city or visit, never miss out</p>
+                </div>
+            </div>
         </div>
     </section>
     <!-- ===============Concluded Categories Section Ends=========== -->

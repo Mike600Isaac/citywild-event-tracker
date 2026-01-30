@@ -26,15 +26,18 @@
     <a href="{{ url_for('org_dashboard') }}">Dashboard</a>
     <a href="{{url_for('org_my_events') }}">My Events</a>
     <a href="{{ url_for('create_event') }}">Create Event</a>
-    <a href="#">Attendees</a>
-    <a href="#">Payments</a>
+    <a href="{{ url_for('show_attendees') }}">Attendees</a>
     <a href="{{ url_for('org_profile')}}">Profile</a>
   </div>
   <div class="main-content">
     {%block content%}
     <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-4">
       <h2>Welcome, Organizer!</h2>
-      <button class="btn btn-danger border"> <a class="text-decoration-none text-white" href="{{ url_for('org_logout') }}"><i class="fas fa-sign-out-alt"></i>Logout</a></button>
+      <div>
+        <button class="btn btn-primary border"> <a class="text-decoration-none fw-bold text-white" href="{{ url_for('home_page') }}"><i class="fa-solid fa-house"></i>Home</a></button>
+        <button class="btn btn-warning border"> <a class="text-decoration-none fw-bold text-white" href="{{ url_for('home_page') }}"><i class="fa-solid fa-user-tie"></i>Hi, {{ organizer.organization_name }}</a></button>
+        <button class="btn btn-danger border"> <a class="text-decoration-none fw-bold text-white" href="{{ url_for('org_logout') }}"><i class="fas fa-power-off"></i>Logout</a></button>
+      </div>
     </div>
 
     <div class="row mb-4">
@@ -42,7 +45,6 @@
       <div class="col-md-3"><div class="card text-bg-success text-center p-3"><h5>Ongoing Events</h5><p class="fs-3">{{ ongoing_count }}</p></div></div>
       <div class="col-md-3"><div class="card text-bg-warning text-center p-3"><h5>Upcoming Events</h5><p class="fs-3">{{ upcoming_count }}</p></div></div>
       <div class="col-md-3"><div class="card text-bg-danger text-center p-3"><h5>Concluded Events</h5><p class="fs-3">{{ concluded_count }}</p></div></div>
-      <!-- <div class="col-md-3"><div class="card text-bg-info text-center p-3"><h5>Attendees</h5><p class="fs-3">340</p></div></div> -->
     </div>
 
 
@@ -74,7 +76,7 @@
           <th>Status</th>
           <th>Venue</th>
           <th>State</th>
-          <th>Tickets Sold</th>
+          
           <th>Actions</th>
         </tr>
       </thead>
@@ -86,36 +88,44 @@
           <td>{{ event.description }}</td>
           <td>{{ event.start_date }}</td>
           <td>
-            {# {% if event.start_date and event.start_date > now %} #}
-              <span class="badge bg-warning">Upcoming</span>
-            {# {% else %} #}
-              <span class="badge bg-success">Active</span>
-           {# {% endif %} #}
+            {% if event.start_date and event.end_date %}
+                  {% if today < event.start_date %}
+                      <span class="badge bg-warning">Upcoming</span>
+                  {% elif today > event.end_date %}
+                      <span class="badge bg-secondary">Concluded</span>
+                  {% else %}
+                      <span class="badge bg-success">Ongoing</span>
+                  {% endif %}
+              {% else %}
+                  <span class="badge bg-dark">Date Not Set</span>
+              {% endif %}
           </td>
           <td>{{event.venue}}</td>
           <td>{{event.state.state_name}}</td>
-          <td>{{ event.tickets_sold if event.tickets_sold else 0 }}</td>
           <td>
-            <button class="btn btn-sm btn-outline-primary"><a class="text-decoration-none" href="{{url_for('edit_event', event_id=event.event_id)}}"><i class="fas fa-pencil"></i>
-Edit</a></button>
+            <div class="d-flex">
+              <a href="{{ url_for('edit_event', event_id=event.event_id) }}"
+                class="btn btn-sm btn-outline-primary me-1">
+                <i class="fas fa-pencil"></i> Edit
+              </a>
 
-            <form action="{{ url_for('org_delete_event', event_id=event.event_id) }}"
-      method="POST"
-      style="display:inline;"
-      onsubmit="return confirm('Are you sure you want to delete this Event?');">
 
-    <button type="submit" class="btn btn-sm btn-outline-danger">
-        <i class="fas fa-trash"></i> Remove
-    </button>
-</form>
+            <form action="{{ url_for('org_delete_event', event_id=event.event_id) }}" method="POST"style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this Event?');">
 
+              {{ form.hidden_tag() }}
+
+              <button type="submit" class="btn btn-sm btn-outline-danger">
+                  <i class="fas fa-trash"></i> Remove
+              </button>
+            </form>
+            </div>
           </td>
         </tr>
         {% endfor %}
       </tbody>
     </table>
+{%endblock content%}
 
-    {%endblock content%}
   </div>
     
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

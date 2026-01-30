@@ -14,101 +14,44 @@
                 <p class="lead">Find upcoming concerts, tech meetups, parties, and cultural festivals — all in one place.</p>
                 <div class="d-grid gap-2 d-md-flex justify-content-md-start"> 
                     <button type="button" class="btn btn-success btn-lg px-4 me-md-2 animate__animated animate__backInLeft"><a class="nav-link" href="{{ url_for('browse_event')}}">Browse Events</a></button> 
-                    <button type="button" class="btn btn-outline-success btn-lg px-4 animate__animated animate__backInRight"><a class="nav-link" href="{{ url_for('create_event') }}">Create Event</a></button> 
+                    <button type="button" class="btn btn-outline-success btn-lg px-4 animate__animated animate__backInRight"><a class="nav-link" href="{{ url_for('about_us')}}">Learn More</a></button> 
                 </div> 
             </div> 
         </div>
      </main>
-    <!-- =================Heroe Section Ends================= -->
-
-    <!-- ===============Category Search Section Starts=========== -->
-    <!-- <section id="catelog" class="container shadow-lg p-4">
-        <div class="row ">
-            <div class="input-group mb-3">
-                <input type="text" class="form-control" placeholder="Searching for events in Lagos....." aria-label="Recipient’s username" aria-describedby="basic-addon2">
-                <button class="input-group-text btn btn-lg btn-success" id="basic-addon2">Search</button>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-3">
-                <select class="form-select form-select-md" aria-label="Small select example">
-                    <option selected>Select Event Category</option>
-                    <option value="1">Tech</option>
-                    <option value="2">Education</option>
-                    <option value="3">Career</option>
-                    <option value="4">Religious</option>
-                    <option value="5">Social</option>
-                    <option value="6">Entrepreneurial</option>
-                </select>
-            </div>
-            <div class="col-md-3">
-                <select class="form-select form-select-md" aria-label="Small select example">
-                    <option selected>Select Event Location</option>
-                    <option value="1">Lagos</option>
-                </select>
-            </div>
-            <div class="col-md-3">
-                <select class="form-select form-select-md" aria-label="Small select example">
-                    <option selected>Select Event Price</option>
-                    <option value="1">&#8358;Amount</option>
-                </select>
-            </div>
-            <div class="col-md-3">
-                <select class="form-select form-select-md" aria-label="Small select example">
-                    <option selected>Select By Organizer</option>
-                    <option value="1">Date</option>
-                </select>
-            </div>  
-        </div>
-    </section> -->
-
-
+    <!-- ================Heroe Section Ends================ -->
     <section id="catelog" class="container shadow-lg p-4">
   <div class="row">
-    <div class="input-group mb-3">
-      <input type="text" id="searchText" class="form-control"
-             placeholder="Searching for events in Lagos.....">
-      <button id="searchBtn" class="input-group-text btn btn-lg btn-success">
-        Search
-      </button>
-    </div>
+    <div class="position-relative mb-3">
+
+        <div class="input-group">
+          <input
+            type="text"
+            id="searchText2"
+            class="form-control"
+            placeholder="Search for events..."
+            autocomplete="off"
+          >
+
+          <button
+            id="searchBtn2"
+            class="input-group-text btn btn-lg btn-success"
+            type="button">
+            Search
+          </button>
+        </div>
+
+        <!-- RESULTS -->
+        <div
+          id="searchResults2"
+          class="list-group position-absolute w-100"
+          style="z-index:1000; display:none;">
+        </div>
+
+      </div>
+
   </div>
 
-  <div class="row g-3">
-    <div class="col-md-3">
-      <select id="category" class="form-select">
-        <option value="">Select Event Category</option>
-        {% for category in categories %}
-          <option value="{{ category.category_id }}">{{ category.category_name }}</option>
-        {% endfor %}
-      </select>
-    </div>
-
-    <div class="col-md-3">
-      <select id="location" class="form-select">
-        <option value="">Select Event Location</option>
-        {% for state in states %}
-          <option value="{{ state.state_id }}">{{ state.state_name }}</option>
-        {% endfor %}
-      </select>
-    </div>
-
-    <div class="col-md-3">
-      <select id="price" class="form-select">
-        <option value="">Select Event Price</option>
-        <option value="free">Free</option>
-        <option value="paid">Paid</option>
-      </select>
-    </div>
-
-    <div class="col-md-3">
-      <select id="organizer" class="form-select">
-        {% for org in organizers %}
-        <option value="">Select By Organizer</option>
-          <option value="{{ org.organizer_id }}"> {{ org.organization_name}}</option>
-        {% endfor%}
-      </select>
-    </div>
   </div>
 </section>
 
@@ -144,7 +87,8 @@
                     </p>
                     <p class="pt-0"><i class="fa-regular fa-clock text-success fw-bolder"></i> {{ event.time.strftime("%I:%M %p")}}</p>
                     <h6>{{ event.venue }}, {{ event.state.state_name }} State</h6>
-                    <a href="event-details.html" class="btn btn-outline-success btn-sm rounded-pill">Register Event</a> 
+                    <a href="event-details.html" class="btn btn-success btn-sm rounded-pill">Register Event</a> 
+                    <a href="{{ url_for('event_details', event_id=event.event_id) }}" class="btn btn-outline-success btn-sm rounded-pill">View Details</a>
                   </div>
                 </div>
               </div>
@@ -188,9 +132,10 @@
                     </p>
                     <p class="pt-0"><i class="fa-regular fa-clock text-success fw-bolder"></i> {{ event.time.strftime("%I:%M %p")}}</p>
                     <h6>{{ event.venue }}, {{ event.state.state_name }} State</h6>
-                    <a href="event-details.html" class="btn btn-outline-success btn-sm rounded-pill">Register Event</a> 
+                    <a href="{{ url_for('register_event', event_id=event.event_id) }}" class="btn btn-success btn-sm rounded-pill">Register Event</a> 
+                    <a href="{{ url_for('event_details', event_id=event.event_id) }}" class="btn btn-outline-success btn-sm rounded-pill">View Details</a>
                   </div>
-                </div>
+                </div>  
               </div>
 
               {% endfor %}
@@ -231,7 +176,7 @@
                     </p>
                     <p class="pt-0"><i class="fa-regular fa-clock text-success fw-bolder"></i> {{ event.time.strftime("%I:%M %p")}}</p>
                     <h6>{{ event.venue }}, {{ event.state.state_name }} State</h6>
-                    <a href="event-details.html" class="btn disabled btn-outline-danger btn-sm rounded-pill">Ended Event</a> 
+                    <a href="event-details.html" class="btn disabled btn-danger btn-sm rounded-pill">Ended Event</a> 
                   </div>
                 </div>
               </div>

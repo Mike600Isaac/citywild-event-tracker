@@ -89,15 +89,33 @@
                             <div class="section-title">Personal Information</div>
                             <p><span class="info-label">Email:</span> <span class="info-text">{{ admin.admin_email }}</span></p>
                             <p><span class="info-label">Phone:</span> <span class="info-text">{{ admin.phone }}</span></p>
-                            <p><span class="info-label">Address:</span> <span class="info-text">{{ admin.address }}</span></p>
-                            <p><span class="info-label">Joined:</span> <span class="info-text">{{ admin.created_at.strftime('%d %B %Y') }}</span></p>
+                            <p>
+                                <span class="info-label">Joined:</span>
+                                <span class="info-text">
+                                    {% if admin.created_at %}
+                                    {{ admin.created_at.strftime('%d %B %Y') }}
+                                    {% else %}
+                                    Not set
+                                    {% endif %}
+                                </span>
+                            </p>
                         </div>
 
                         <div class="col-md-6">
                             <div class="section-title">Admin Details</div>
                             <p><span class="info-label">Role:</span> <span class="info-text">Administrator</span></p>
                             <p><span class="info-label">Access Level:</span> <span class="info-text">Full Access</span></p>
-                            <p><span class="info-label">Last Login:</span> <span class="info-text">{{ admin.last_login.strftime("%d %B %Y, %I:%M %p") }}</span></p>
+                            <p>
+                                <span class="info-label">Last Login:</span>
+                                <span class="info-text">
+                                    {% if admin.last_login %}
+                                    {{ admin.last_login.strftime("%d %B %Y, %I:%M %p") }}
+                                    {% else %}
+                                    Never logged in
+                                    {% endif %}
+                                </span>
+                            </p>
+
                         </div>
 
                         <div class="col-12">

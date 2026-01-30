@@ -2,6 +2,22 @@
 
 {% block content %}
 
+<div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      {% if category == 'adminmsg' %}
+        <div class="alert alert-danger alert-dismissible fade show">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+</div>
+
 
   <section id="login" class="login_bg">
         <div class="container">
@@ -10,7 +26,7 @@
                     <h1>Welcome Back</h1>
                     <form action="" method="post" novalidate>
 
-                        {{ logform.csrf_token }}
+                        {{ logform.hidden_tag() }}
 
                         {{ logform.email.label(class_='form-label')}}
                         {{ logform.email(class_='form-control', placeholder='example123@gmail.com')}}

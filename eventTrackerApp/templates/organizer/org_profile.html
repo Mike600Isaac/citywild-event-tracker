@@ -106,7 +106,9 @@
 
                 <!-- Header -->
                 <div class="profile-header">
-                    <img src="{{ url_for('static', filename='org_images/' + organizer.organization_logo) }}" alt="Organizer Photo">
+                    <img src="{{ url_for('static', filename='org_images/' ~ (organizer.organization_logo or 'default_logo.png')) }}" 
+  alt="Organizer Logo">
+
                     <h3 class="fw-bold mb-0">{{ organizer.organization_name }}</h3>
                     <p class="mb-1">Event Organizer</p>
                     <small>Managing conferences, tech events & meetups</small>

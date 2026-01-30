@@ -14,7 +14,7 @@ class User(db.Model):
     password = db.Column(db.String(255), nullable=False)
     phone = db.Column(db.String(20))
     profile_pic = db.Column(db.String(255))
-    gender = db.Column(db.Enum('male', 'female'))
+    gender = db.Column(db.String(10), nullable=True)
     state_id = db.Column(db.Integer, db.ForeignKey('states.state_id'))
     lga_id = db.Column(db.Integer, db.ForeignKey('lgas.lga_id'))
     address = db.Column(db.String(255))
@@ -30,16 +30,6 @@ class User(db.Model):
     attendees = db.relationship('Attendee', back_populates='user')
     settings = db.relationship('Setting', back_populates='user')
 
-# class Admin(db.Model):
-#     __tablename__ = 'admin'
-
-#     admin_id = db.Column(db.Integer, primary_key=True)
-#     admin_email = db.Column(db.String(100),unique=True,nullable=False)
-#     password = db.Column(db.String(255), nullable=False)
-#     user_id = db.Column(db.Integer, db.ForeignKey('users.user_id'))
-#     date_assigned = db.Column(db.DateTime, default=datetime.utcnow)
-
-#     user = db.relationship('User', back_populates='admin')
 
 class Admin(db.Model):
     admin_id = db.Column(db.Integer, primary_key=True)
@@ -76,7 +66,7 @@ class Organizer(db.Model):
     organization_logo = db.Column(db.String(255))
 
     user = db.relationship('User', back_populates='organizer')
-    events = db.relationship('Event', back_populates='organizer')
+    events = db.relationship('Event', back_populates='organizer',cascade='all, delete-orphan', passive_deletes=True)
 
 class Category(db.Model):
     __tablename__ = 'categories'
@@ -114,11 +104,10 @@ class Event(db.Model):
     __tablename__ = 'events'
 
     event_id = db.Column(db.Integer, primary_key=True)
-    organizer_id = db.Column(db.Integer, db.ForeignKey('organizers.organizer_id'))
+    organizer_id = db.Column(db.Integer, db.ForeignKey('organizers.organizer_id',ondelete='CASCADE'),nullable=False)
     category_id = db.Column(db.Integer, db.ForeignKey('categories.category_id'))
     title = db.Column(db.String(200), nullable=False)
     description = db.Column(db.Text)
-    # start_date = db.Column(db.DateTime, nullable=False)
     start_date = db.Column(db.Date, nullable=False)
     end_date = db.Column(db.Date, nullable=False)
     time = db.Column(db.Time, nullable=False)
@@ -176,13 +165,35 @@ class Attendee(db.Model):
     __tablename__ = 'attendees'
 
     attendee_id = db.Column(db.Integer, primary_key=True)
-    event_id = db.Column(db.Integer, db.ForeignKey('events.event_id'))
-    user_id = db.Column(db.Integer, db.ForeignKey('users.user_id'))
-    check_in = db.Column(db.Boolean, default=False)
+
+    event_id = db.Column(
+        db.Integer,
+        db.ForeignKey('events.event_id'),
+        nullable=False
+    )
+
+    user_id = db.Column(
+        db.Integer,
+        db.ForeignKey('users.user_id'),
+        nullable=False
+    )
+
+    full_name = db.Column(db.String(150), nullable=False)
+    email = db.Column(db.String(150), nullable=False)
+    phone = db.Column(db.String(50))
+
+    tickets_qty = db.Column(db.Integer, default=1)
+
+    payment_status = db.Column(
+        db.Enum('pending', 'paid', 'free'),
+        default='pending'
+    )
+
     registered_at = db.Column(db.DateTime, default=datetime.utcnow)
+    booking_ref = db.Column(db.String(30), unique=True, nullable=True)
 
     event = db.relationship('Event', back_populates='attendees')
-    user = db.relationship('User', back_populates='attendees')
+    user = db.relationship('User', back_populates='attendees') 
 
 
 class Setting(db.Model):

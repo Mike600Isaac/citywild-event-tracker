@@ -9,6 +9,11 @@
         /* background-color: ; */
     }
 
+  .att-marg {
+      margin-top: 50px;
+      margin-bottom: 70px;
+  }
+
  /* Event Cards */
     .event-card {
       transition: all .3s ease;
@@ -98,3 +103,13 @@ body,.login_bg {
       border-radius: 8px;
       padding: 20px;
     }
+
+
+  .animate-click {
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .animate-click:active {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }

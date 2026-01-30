@@ -5,7 +5,6 @@ import os
 from functools import wraps
 
 from sqlalchemy import case, func
-from werkzeug.security import check_password_hash, generate_password_hash
 
 from eventTrackerApp import app,csrf
 from eventTrackerApp.forms import AdminLoginForm, AdminProfileForm, ChangePasswordForm
@@ -22,22 +21,50 @@ def login_required(f):
 
 
 
+# @app.route('/admin/login/', methods=['GET', 'POST'])
+# def admin_login():
+#     logform = AdminLoginForm()
+
+#     if logform.validate_on_submit():
+#         username = logform.email.data
+#         password = logform.password.data
+
+#         admin_deets = Admin.query.filter_by(admin_email=username).first()
+
+#         if admin_deets and admin_deets.password == password:
+#             session['adminonline'] = admin_deets.admin_id
+#             admin_deets.last_login = datetime.datetime.utcnow()
+#             db.session.commit()
+
+#             flash('Login successful', 'adminmsg')
+#             return redirect(url_for('admin_home'))
+
+#         flash('Invalid login credentials', 'adminmsg')
+
+#     # Debug: print errors if validation fails
+#     if logform.errors:
+#         print("Form errors:", logform.errors)
+
+#     return render_template('admin/login.html', logform=logform)
+
+
 @app.route('/admin/login/', methods=['GET', 'POST'])
 def admin_login():
     logform = AdminLoginForm()
     if request.method == 'POST' and logform.validate_on_submit():
         username = logform.email.data
         password = logform.password.data
+        print("USERNAME =", username)
+        print(" PASSWORD =", password)
+        
         admin_deets = Admin.query.filter_by(admin_email=username).first()
+        print("ADMIN DETAILS =", admin_deets)
 
         if admin_deets:
             stored = admin_deets.password
             # plain-text comparison (passwords stored manually in DB)
             if stored == password:
                 session['adminonline'] = admin_deets.admin_id
-                flash('Login successful', category='adminmsg')
-                admin_deets.last_login = datetime.datetime.utcnow()
-                db.session.commit()
                 return redirect(url_for('admin_home'))
             flash('Invalid login credentials', category='adminmsg')
         else:
@@ -54,6 +81,34 @@ def admin_profile():
     print("ADMIN PROFILE =", admin)
     
     return render_template("admin/admin_profile.html", admin=admin)
+
+
+# @app.route('/admin/login/', methods=['GET', 'POST'])
+# def admin_login():
+#     logform = AdminLoginForm()
+
+#     if logform.validate_on_submit():
+#         email = logform.email.data
+#         password = logform.password.data
+
+#         admin_deets = Admin.query.filter_by(admin_email=email).first()
+
+#         if admin_deets and check_password_hash(admin_deets.password, password):
+#             session['adminonline'] = admin_deets.admin_id
+#             admin_deets.last_login = datetime.datetime.utcnow()
+#             db.session.commit()
+
+#             flash('Login successful', 'adminmsg')
+#             return redirect(url_for('admin_home'))
+
+#         flash('Invalid login credentials', 'adminmsg')
+
+#     # Debug: print errors if validation fails
+#     if logform.errors:
+#         print("Form errors:", logform.errors)
+
+#     return render_template('admin/login.html', logform=logform)
+
 
 @app.route('/edit/admin_profile/', methods=['GET', 'POST'])
 def edit_admin_profile():
@@ -109,10 +164,6 @@ def edit_admin_profile():
 
 @app.route('/admin/change-password/', methods=['GET', 'POST'])
 def admin_change_password():
-    # Make sure admin is logged in
-    # if 'adminonline' not in session:
-    #     return redirect(url_for('admin_login'))
-
     form = ChangePasswordForm()
     admin = Admin.query.get(session['adminonline'])
 
@@ -142,12 +193,8 @@ def admin_home():
     # event_list = Event.query.all()
 
     event_list = Event.query.all()
-    # Map organizer_id to name
     organizers = {org.organizer_id: org.organization_name for org in Organizer.query.all()}
-    # print("ORGANIZERS DICT =", organizers[event_list.organizer_id])
-
-    # for event in event_list:
-    #     print("EVENT TITLE =", event.title)
+ 
 
     return render_template('admin/admin_dashboard.html', total_users=total_users, total_organizers=total_organizers, total_events=total_events, event_list=event_list, organizers=organizers)
 
@@ -196,18 +243,36 @@ def manage_users():
         
     )
 
+# @csrf.exempt
+# @app.route('/admin/organizer/delete/<int:organizer_id>', methods=['POST'])
+# @login_required  # make sure only admin can do this
+# def delete_organizer(organizer_id):
+#     # Fetch the organizer from the database
+#     organizer = Organizer.query.get_or_404(organizer_id)
+
+#     db.session.delete(organizer)
+#     db.session.commit()
+
+#     flash(f"Organizer '{organizer.organization_name}' deleted successfully.", "success")
+#     return redirect(url_for('manage_organizers'))
+
+
 @csrf.exempt
 @app.route('/admin/organizer/delete/<int:organizer_id>', methods=['POST'])
-@login_required  # make sure only admin can do this
+@login_required
 def delete_organizer(organizer_id):
-    # Fetch the organizer from the database
+
     organizer = Organizer.query.get_or_404(organizer_id)
 
     db.session.delete(organizer)
     db.session.commit()
 
-    flash(f"Organizer '{organizer.organization_name}' deleted successfully.", "success")
+    flash(
+        f"Organizer '{organizer.organization_name}' and all their events were deleted.",
+        "success"
+    )
     return redirect(url_for('manage_organizers'))
+
 
 
 @csrf.exempt
