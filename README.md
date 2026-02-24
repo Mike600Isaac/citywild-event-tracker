@@ -97,7 +97,6 @@ It allows users to discover events, **book tickets, make secure payments**, orga
 ---
 
 ## 👨‍💻 Author
-
 **Micheal Isaac**  
 Computer Engineering | Web Developer  
 
